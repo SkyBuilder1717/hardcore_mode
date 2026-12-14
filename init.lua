@@ -38,6 +38,10 @@ if core.get_modpath("hudbars") or core.get_modpath("vl_hudbars") then
         local absorb_heart = file:read("*all")
         file:close()
 
+        file = io.open(core.get_modpath("hardcore_mode") .. "/textures/heart_mcl_poison.png", "rb")
+        local poison_heart = file:read("*all")
+        file:close()
+
         core.dynamic_add_media({
             filename = "heart.png",
             filedata = heart
@@ -51,6 +55,11 @@ if core.get_modpath("hudbars") or core.get_modpath("vl_hudbars") then
         core.dynamic_add_media({
             filename = "mcl_potions_icon_absorb.png",
             filedata = absorb_heart
+        }, nil)
+
+        core.dynamic_add_media({
+            filename = "hbhunger_icon_health_poison.png",
+            filedata = poison_heart
         }, nil)
     end)
 end
