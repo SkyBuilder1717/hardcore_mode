@@ -20,6 +20,34 @@ local function kick(ip)
     return kicked
 end
 
+-- this is required because of the mods overwriting hearts textures/hudbars. not good!
+if core.get_modpath("hudbars") or core.get_modpath("vl_hudbars") then
+    core.register_on_mods_loaded(function()
+        local file = io.open(core.get_modpath("hardcore_mode") .. "/textures/heart_mcl.png", "rb")
+        local heart = file:read("*all")
+        file:close()
+
+        file = io.open(core.get_modpath("hardcore_mode") .. "/textures/heart_mcl_absorb.png", "rb")
+        local absorb_heart = file:read("*all")
+        file:close()
+
+        core.dynamic_add_media({
+            filename = "heart.png",
+            filedata = data
+        }, nil)
+
+        core.dynamic_add_media({
+            filename = "hudbars_icon_health.png",
+            filedata = data
+        }, nil)
+
+        core.dynamic_add_media({
+            filename = "mcl_potions_icon_absorb.png",
+            filedata = absorb_heart
+        }, nil)
+    end)
+end
+
 core.register_on_prejoinplayer(function(_, ip)
     local kicked = kick(ip)
     if kicked then return kicked end
