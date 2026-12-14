@@ -1,0 +1,37 @@
+# textdomain: hardcore_mode
+
+### ContentDB
+Hardcore mode=
+Adds the hardcore mode.=
+
+### Messages
+@1 died in hardcore mode!=
+
+### Ban
+You=
+You can only delete this world.=
+You have been banned forever.=
+
+### Reasons
+@1 was killed by @2=
+@1 was shot by @2=
+@1 was blown up by @2=
+@1 fell from a high place=
+@1 drowned=
+@1 tried to swim in lava=
+@1 went up in flames=
+@1 burned to death=
+@1 discovered the floor was lava=
+@1 suffocated in a wall=
+@1 starved to death=
+@1 was pricked to death=
+@1 was poked to death by a berry bush=
+@1 was struck by lightning=
+@1 blew up=
+@1 was killed by magic=
+@1 withered away=
+@1 was squashed by an anvil=
+@1 was squashed by a falling block=
+@1 fell out of the world=
+@1 was killed by a command=
+@1 died=

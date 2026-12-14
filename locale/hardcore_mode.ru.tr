@@ -8,5 +8,30 @@ Adds the hardcore mode.=Добавляет режим хардкора.
 @1 died in hardcore mode!=@1 умер в режиме хардкора!
 
 ### Ban
-@n@n@nYou died in hardcore mode!@n(Reason: @1)@n@nYou can only delete this world.=@n@n@nВы умерли в хардкорном режиме!@n(Причина: @1)@n@nВы можете только удалить этот мир.
-@n@n@nYou died in hardcore mode!@n(Reason: @1)@n@nR.I.P. you=@n@n@nВы умерли в хардкорном режиме!@n(Причина: @1)@n@nПокойся с миром, ты
+You=Ты
+You can only delete this world.=Вы можете только удалить этот мир.
+You have been banned forever.=Вы были заблокированы навсегда.
+
+### Reasons
+@1 was killed by @2=@1 был убит @2
+@1 was shot by @2=@1 был застрелен @2
+@1 was blown up by @2=@1 был взорван @2
+@1 fell from a high place=@1 упал с высокого места
+@1 drowned=@1 утонул
+@1 tried to swim in lava=@1 пытался поплавать в лаве
+@1 went up in flames=@1 сгорает в огне
+@1 burned to death=@1 сгорает заживо
+@1 discovered the floor was lava=@1 узнал то, что пол - это лава
+@1 suffocated in a wall=@1 задохнулся в стене
+@1 starved to death=@1 умер от голода
+@1 was pricked to death=@1 был исколот досмерти
+@1 was poked to death by a berry bush=@1 был исколот досмерти ягодным кустом
+@1 was struck by lightning=@1 был поражён молнией
+@1 blew up=@1 взорвался
+@1 was killed by magic=@1 был убит магией
+@1 withered away=@1 иссушён
+@1 was squashed by an anvil=@1 был раздавлен наковальней
+@1 was squashed by a falling block=@1 был раздавлен падающим блоком
+@1 fell out of the world=@1 выпал из мира
+@1 was killed by a command=@1 был убит командой
+@1 died=@1 умер

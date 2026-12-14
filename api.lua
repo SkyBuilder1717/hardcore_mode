@@ -11,17 +11,9 @@ local function read_file(path)
     return txt
 end
 
-local function write_file(path, content)
-    local f = io.open(path, "w")
-    f:write(content)
-    f:close()
-end
-
 function hardcore_mode.save()
-    local tbl = hardcore_mode.players_died
-    local content = core.write_json(tbl)
-    local path = worldpath .. data
-    write_file(path, content)
+    local content = core.write_json(hardcore_mode.players_died)
+    core.safe_file_write(worldpath .. data, content)
 end
 
 function hardcore_mode.load()

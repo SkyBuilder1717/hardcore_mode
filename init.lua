@@ -6,16 +6,23 @@ local modpath = core.get_modpath(modname)
 local S = core.get_translator(modname)
 
 dofile(modpath .. "/api.lua")
+local death_reason = loadfile(modpath .. "/reason.lua")(S)
 
 local function kick(ip)
     local reason = hardcore_mode.died(ip)
-    local kicked = nil
-    if reason then
-        if core.is_singleplayer() then
-            kicked = S("@n@n@nYou died in hardcore mode!@n(Reason: @1)@n@nYou can only delete this world.", reason.type)
-        else
-            kicked = S("@n@n@nYou died in hardcore mode!@n(Reason: @1)@n@nR.I.P. you", reason.type)
-        end
+    if not reason then return nil end
+
+    -- backwards compitability
+    local message = reason.message or reason.type
+    local kicked = "\n\n" .. S("@1 died in hardcore mode!", S("You")) .. "\n\n\n" .. message .. "\n\n\n"
+    if core.is_singleplayer() then
+        kicked = kicked .. S("You can only delete this world.")
+    else
+        kicked = kicked .. S("You have been banned forever.")
+    end
+
+    if reason.lang and reason.lang ~= "" then
+        kicked = core.get_translated_string(reason.lang, kicked)
     end
     return kicked
 end
@@ -33,12 +40,12 @@ if core.get_modpath("hudbars") or core.get_modpath("vl_hudbars") then
 
         core.dynamic_add_media({
             filename = "heart.png",
-            filedata = data
+            filedata = heart
         }, nil)
 
         core.dynamic_add_media({
             filename = "hudbars_icon_health.png",
-            filedata = data
+            filedata = heart
         }, nil)
 
         core.dynamic_add_media({
@@ -56,12 +63,23 @@ end)
 core.register_on_dieplayer(function(player, reason)
     local name = player:get_player_name()
     local ip = core.get_player_ip(name)
-    hardcore_mode.add(ip, reason)
+    local info = core.get_player_information(name)
+    local message = death_reason(name, reason)
+
+    hardcore_mode.add(ip, {
+        type = reason.type,
+        message = message,
+        lang = info and info.lang_code
+    })
+
     local kicked = kick(ip)
     if kicked then
         core.kick_player(name, kicked)
     end
     if not core.is_singleplayer() then
         core.chat_send_all(S("@1 died in hardcore mode!", name))
+        if not core.get_modpath("mcl_core") then
+            core.chat_send_all(message)
+        end
     end
 end)
